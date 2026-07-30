@@ -1,0 +1,25 @@
+1. netlist equivalence: test bench vs modules/aux35.circuit.tsx
+   12 components, 10 nets -> MATCH
+
+2. transient runs (1 kHz, L=R in phase -- worst case for an inverting summer)
+   aux35-headroom-0v9.sim.tsx    4001 samples  in=1.800 Vpp(L+R)
+   aux35-headroom-2v0.sim.tsx    4001 samples  in=4.000 Vpp(L+R)
+   aux35-headroom-3v5.sim.tsx    4001 samples  in=7.000 Vpp(L+R)
+   aux35-headroom-5v0.sim.tsx    4069 samples  in=10.000 Vpp(L+R)
+
+3. results
+     in/ch  Vout min  Vout max  Vout Vpp  ideal Vpp  gain err  sine resid  low mgn  high mgn  verdict
+   --------------------------------------------------------------------------------------------------
+      0.9V   1.2408V   2.0589V   0.8182V    0.8182V     0.00%      0.002%  1.2158V   1.2161V  clean
+      2.0V   0.7408V   2.5589V   1.8182V    1.8182V     0.00%      0.001%  0.7158V   0.7161V  clean
+      3.5V   0.0590V   3.2407V   3.1818V    3.1818V     0.00%      0.001%  0.0340V   0.0343V  clean
+      5.0V   0.0304V   3.2696V   3.2392V    4.5454V    28.74%     24.038%  0.0054V   0.0054V  CLIPPED
+
+4. verdict
+   0.9 Vpp/channel: clean. Vout 1.2408..2.0589 V, 1216 mV / 1216 mV from the saturation limits, sine residual 0.002%, DATA 0.8166 Vpp
+   2.0 Vpp/channel: clean. Vout 0.7408..2.5589 V, 716 mV / 716 mV from the saturation limits, sine residual 0.001%, DATA 1.8146 Vpp
+   3.5 Vpp/channel: clean. Vout 0.0590..3.2407 V, 34 mV / 34 mV from the saturation limits, sine residual 0.001%, DATA 3.1755 Vpp
+   positive control at 5.0 Vpp/channel clips as designed (sine residual 24.0%, pinned to 0.030..3.270 V) -- the detector works
+
+PASS -- HW-C-30 met: L+R sums to mono with no clipping at 0.9 Vpp typical
+        and at the 2 Vpp hot-source limit, on a 3.3 V rail.

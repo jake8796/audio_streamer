@@ -28,7 +28,7 @@ COMPONENTS:
  - C9: 1uF 0402 capacitor
  - SW1: SW1, source_component
  - R9: 10kΩ res0402 resistor
- - SW2: SW2, source_component
+ - J4: J4, source_component
  - LED3: LED3, source_component
  - R10: 1kΩ res0402 resistor
  - R11: 100kΩ res0402 resistor
@@ -49,6 +49,14 @@ COMPONENTS:
  - D3: LESD5Z5_0T1G
  - D4: LESD5Z5_0T1G
  - C13: 1uF 0402 capacitor
+
+NET: R1_pos
+  - J1 pin20
+  - R1 pin1
+
+NET: R2_pos
+  - J1 pin26
+  - R2 pin1
 
 NET: U2_PROG
   - U2 PROG
@@ -80,6 +88,8 @@ NET: VBUS
   - U2 VCC
   - D1 VBUS
   - C1 pin1 (+)
+  - J1 pin27
+  - J1 pin18
 
 NET: PWR_GATE
   - R7 pin2
@@ -118,11 +128,15 @@ NET: USB_DP
   - U4 UD_POS
   - D1 pin6
   - D1 pin1
+  - J1 pin24
+  - J1 pin22
 
 NET: USB_DM
   - U4 UD_NEG
   - D1 pin4
   - D1 pin3
+  - J1 pin21
+  - J1 pin23
 
 NET: U4_TXD
   - U4 TXD
@@ -138,8 +152,7 @@ NET: Q2_B
 
 NET: ESP_IO0
   - Q2 C
-  - SW2 B
-  - SW2 A
+  - J4 IO0
   - U1 IO0
   - R9 pin2
 
@@ -159,8 +172,7 @@ NET: UART_RTS
 
 NET: ESP_EN
   - Q3 C
-  - SW1 B
-  - SW1 A
+  - SW1 pin1
   - C9 pin1 (+)
   - U1 EN
   - R8 pin2
@@ -216,10 +228,8 @@ NET: GND
   - C10 pin2 (-)
   - R12 pin2
   - LED3 pin2 (-)
-  - SW2 D
-  - SW2 C
-  - SW1 D
-  - SW1 C
+  - J4 GND
+  - SW1 pin2
   - C9 pin2 (-)
   - C8 pin2 (-)
   - C7 pin2 (-)
@@ -253,17 +263,51 @@ NET: GND
   - C1 pin2 (-)
   - R2 pin2
   - R1 pin2
+  - J1 pin16
+  - J1 pin15
+  - J1 pin14
+  - J1 pin13
+  - J1 pin28
+  - J1 pin17
 
 
 COMPONENT_PINS:
 J1 (TYPE-C-31-M-12)
+- pin1: NOT_CONNECTED
+- pin2: NOT_CONNECTED
+- pin3: NOT_CONNECTED
+- pin4: NOT_CONNECTED
+- pin5: NOT_CONNECTED
+- pin6: NOT_CONNECTED
+- pin7: NOT_CONNECTED
+- pin8: NOT_CONNECTED
+- pin9: NOT_CONNECTED
+- pin10: NOT_CONNECTED
+- pin11: NOT_CONNECTED
+- pin12: NOT_CONNECTED
+- pin13(SHELL1, EH1): NETS(GND)
+- pin14(SHELL2, EH2): NETS(GND)
+- pin15(SHELL3, pin13_alt1, EH3): NETS(GND)
+- pin16(SHELL4, pin14_alt1, EH4): NETS(GND)
+- pin17(GND1, A1B12): NETS(GND)
+- pin18(VBUS1, A4B9): NETS(VBUS)
+- pin19(SBU2, B8): NOT_CONNECTED
+- pin20(CC1, A5): NETS(R1_pos)
+- pin21(DM2, B7, Dn2): NETS(USB_DM)
+- pin22(DP1, A6, Dp1): NETS(USB_DP)
+- pin23(DM1, A7, Dn1): NETS(USB_DM)
+- pin24(DP2, B6, Dp2): NETS(USB_DP)
+- pin25(SBU1, A8): NOT_CONNECTED
+- pin26(CC2, B5): NETS(R2_pos)
+- pin27(VBUS2, B4A9): NETS(VBUS)
+- pin28(GND2, B1A12): NETS(GND)
 
 R1 (5.1kΩ res0402)
-- pin1(anode, pos, left): NOT_CONNECTED
+- pin1(anode, pos, left): NETS(R1_pos)
 - pin2(cathode, neg, right): NETS(GND)
 
 R2 (5.1kΩ res0402)
-- pin1(anode, pos, left): NOT_CONNECTED
+- pin1(anode, pos, left): NETS(R2_pos)
 - pin2(cathode, neg, right): NETS(GND)
 
 D1 (USBLC6_2SC6)
@@ -424,21 +468,17 @@ C9 (1uF 0402)
 - pin1(anode, pos, left): NETS(ESP_EN)
 - pin2(cathode, neg, right): NETS(GND)
 
-SW1 (TS_1187A_B_A_B)
-- pin1(A): NETS(ESP_EN)
-- pin2(B, pin4): NETS(ESP_EN)
-- pin3(C, pin2): NETS(GND)
-- pin4(D, pin3): NETS(GND)
+SW1 (TS2306A_240gf_MSM_9)
+- pin1(left): NETS(ESP_EN)
+- pin2(right): NETS(GND)
 
 R9 (10kΩ res0402)
 - pin1(anode, pos, left): NETS(V3_3)
 - pin2(cathode, neg, right): NETS(ESP_IO0)
 
-SW2 (TS_1187A_B_A_B)
-- pin1(A): NETS(ESP_IO0)
-- pin2(B, pin4): NETS(ESP_IO0)
-- pin3(C, pin2): NETS(GND)
-- pin4(D, pin3): NETS(GND)
+J4
+- pin1(GND): NETS(GND)
+- pin2(IO0): NETS(ESP_IO0)
 
 LED3
 - pin1(anode, pos, left): NETS(LED3_pos)
