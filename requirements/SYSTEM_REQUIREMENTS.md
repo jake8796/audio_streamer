@@ -1,0 +1,11 @@
+Rquirements of the ESP32 wireless data streamer
+- MUST be able to stream data over wifi or bluetooth to another device
+- MUST support A2DP
+- MUST be in a slim package
+- MUST be able to update over the air
+- MUST be rechargable
+- MUST be able to connect a single input to stream over bluetooth
+- MUST support at least midi/ line in audio inputs
+- MUST last for at least 3 hours of play time
+- MUST be able to detect which input module is connected to the driver
+- MUST cost under $25 to manufacture

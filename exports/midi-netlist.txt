@@ -1,0 +1,90 @@
+COMPONENTS:
+ - J1: ZX_MX1_25_4PWT
+ - C1: 100nF 0402 capacitor
+ - R3: 1kΩ res0402 resistor
+ - J2: PJ_320A_4P_DIP
+ - U1: H11L1S_TA_
+ - R1: 220Ω res0402 resistor
+ - R2: 1kΩ res0402 resistor
+ - D1: D1, source_component
+
+NET: MOD_ID
+  - R3 pin1
+  - J1 pin4
+
+NET: J2_C
+  - J2 C
+  - R1 pin1
+
+NET: J2_D
+  - D1 anode (+)
+  - J2 D
+  - U1 CAT
+
+NET: U1_AN
+  - D1 cathode (-)
+  - R1 pin2
+  - U1 AN
+
+NET: GND
+  - U1 GND
+  - R3 pin2
+  - C1 pin2 (-)
+  - J1 pin6
+  - J1 pin5
+  - J1 pin3
+
+NET: V3_3
+  - R2 pin1
+  - U1 VCC
+  - C1 pin1 (+)
+  - J1 pin1
+
+NET: MOD_DATA
+  - U1 VO
+  - R2 pin2
+  - J1 pin2
+
+
+COMPONENT_PINS:
+J1 (ZX_MX1_25_4PWT)
+- pin1: NETS(V3_3)
+- pin2: NETS(MOD_DATA)
+- pin3: NETS(GND)
+- pin4: NETS(MOD_ID)
+- pin5: NETS(GND)
+- pin6: NETS(GND)
+
+C1 (100nF 0402)
+- pin1(anode, pos, left): NETS(V3_3)
+- pin2(cathode, neg, right): NETS(GND)
+
+R3 (1kΩ res0402)
+- pin1(anode, pos, left): NETS(MOD_ID)
+- pin2(cathode, neg, right): NETS(GND)
+
+J2 (PJ_320A_4P_DIP)
+- pin1(D): NETS(J2_D)
+- pin2(C): NETS(J2_C)
+- pin3(B): NOT_CONNECTED
+- pin4(A): NOT_CONNECTED
+
+U1 (H11L1S_TA_)
+- pin1(AN): NETS(U1_AN)
+- pin2(CAT): NETS(J2_D)
+- pin3(NC): NOT_CONNECTED
+- pin4(VO): NETS(MOD_DATA)
+- pin5(GND): NETS(GND)
+- pin6(VCC): NETS(V3_3)
+
+R1 (220Ω res0402)
+- pin1(anode, pos, left): NETS(J2_C)
+- pin2(cathode, neg, right): NETS(U1_AN)
+
+R2 (1kΩ res0402)
+- pin1(anode, pos, left): NETS(V3_3)
+- pin2(cathode, neg, right): NETS(MOD_DATA)
+
+D1 (A_1N4148W)
+- pin1(cathode, neg, left): NETS(U1_AN)
+- pin2(anode, pos, right): NETS(J2_D)

@@ -1,0 +1,144 @@
+COMPONENTS:
+ - J1: ZX_MX1_25_4PWT
+ - C1: 100nF 0402 capacitor
+ - R7: 4.7kΩ res0402 resistor
+ - R1: 100kΩ res0402 resistor
+ - R2: 100kΩ res0402 resistor
+ - C2: 1uF 0402 capacitor
+ - U1: MCP6001T_I_OT
+ - R8: 1kΩ res0402 resistor
+ - C3: 100nF 0402 capacitor
+ - R3: 1MΩ res0402 resistor
+ - R4: 150kΩ res0402 resistor
+ - R5: 10kΩ res0402 resistor
+ - R6: 1kΩ res0402 resistor
+ - C5: 10nF 0402 capacitor
+ - J2: J2, source_component
+
+NET: MOD_ID
+  - R7 pin1
+  - J1 pin4
+
+NET: J2_TIP
+  - J2 TIP
+  - R8 pin1
+
+NET: C3_pos
+  - R8 pin2
+  - C3 pin1 (+)
+
+NET: AMP_IN
+  - U1 VIN_POS
+  - R3 pin1
+  - C3 pin2 (-)
+
+NET: V3_3
+  - U1 VDD
+  - R1 pin1
+  - C1 pin1 (+)
+  - J1 pin1
+
+NET: VBIAS
+  - R5 pin2
+  - R3 pin2
+  - C2 pin1 (+)
+  - R2 pin1
+  - R1 pin2
+
+NET: AMP_FB
+  - U1 VIN_NEG
+  - R5 pin1
+  - R4 pin2
+
+NET: U1_VOUT
+  - R6 pin1
+  - R4 pin1
+  - U1 VOUT
+
+NET: MOD_DATA
+  - C5 pin1 (+)
+  - R6 pin2
+  - J1 pin2
+
+NET: GND
+  - C5 pin2 (-)
+  - U1 VSS
+  - J2 SLEEVE
+  - J2 RING
+  - C2 pin2 (-)
+  - R2 pin2
+  - R7 pin2
+  - C1 pin2 (-)
+  - J1 pin6
+  - J1 pin5
+  - J1 pin3
+
+
+COMPONENT_PINS:
+J1 (ZX_MX1_25_4PWT)
+- pin1: NETS(V3_3)
+- pin2: NETS(MOD_DATA)
+- pin3: NETS(GND)
+- pin4: NETS(MOD_ID)
+- pin5: NETS(GND)
+- pin6: NETS(GND)
+
+C1 (100nF 0402)
+- pin1(anode, pos, left): NETS(V3_3)
+- pin2(cathode, neg, right): NETS(GND)
+
+R7 (4.7kΩ res0402)
+- pin1(anode, pos, left): NETS(MOD_ID)
+- pin2(cathode, neg, right): NETS(GND)
+
+R1 (100kΩ res0402)
+- pin1(anode, pos, left): NETS(V3_3)
+- pin2(cathode, neg, right): NETS(VBIAS)
+
+R2 (100kΩ res0402)
+- pin1(anode, pos, left): NETS(VBIAS)
+- pin2(cathode, neg, right): NETS(GND)
+
+C2 (1uF 0402)
+- pin1(anode, pos, left): NETS(VBIAS)
+- pin2(cathode, neg, right): NETS(GND)
+
+U1 (MCP6001T_I_OT)
+- pin1(VOUT): NETS(U1_VOUT)
+- pin2(VSS): NETS(GND)
+- pin3(VIN_POS): NETS(AMP_IN)
+- pin4(VIN_NEG): NETS(AMP_FB)
+- pin5(VDD): NETS(V3_3)
+
+R8 (1kΩ res0402)
+- pin1(anode, pos, left): NETS(J2_TIP)
+- pin2(cathode, neg, right): NETS(C3_pos)
+
+C3 (100nF 0402)
+- pin1(pos, anode, left): NETS(C3_pos)
+- pin2(neg, cathode, right): NETS(AMP_IN)
+
+R3 (1MΩ res0402)
+- pin1(anode, pos, left): NETS(AMP_IN)
+- pin2(cathode, neg, right): NETS(VBIAS)
+
+R4 (150kΩ res0402)
+- pin1(anode, pos, left): NETS(U1_VOUT)
+- pin2(cathode, neg, right): NETS(AMP_FB)
+
+R5 (10kΩ res0402)
+- pin1(anode, pos, left): NETS(AMP_FB)
+- pin2(cathode, neg, right): NETS(VBIAS)
+
+R6 (1kΩ res0402)
+- pin1(anode, pos, left): NETS(U1_VOUT)
+- pin2(cathode, neg, right): NETS(MOD_DATA)
+
+C5 (10nF 0402)
+- pin1(anode, pos, left): NETS(MOD_DATA)
+- pin2(cathode, neg, right): NETS(GND)
+
+J2
+- pin1(TIP): NETS(J2_TIP)
+- pin2(RING): NETS(GND)
+- pin3(SLEEVE): NETS(GND)
