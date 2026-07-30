@@ -25,7 +25,7 @@ import { MMBT3904_RANGE_100_300_ as MMBT3904 } from "./imports/MMBT3904_RANGE_10
 import { USBLC6_2SC6 } from "./imports/USBLC6_2SC6"
 import { LESD5Z5_0T1G } from "./imports/LESD5Z5_0T1G"
 import { ZX_MX1_25_4PWT } from "./imports/ZX_MX1_25_4PWT"
-import { TS_1187A_B_A_B } from "./imports/TS_1187A_B_A_B"
+import { TS2306A_240gf_MSM_9 as TS2306A } from "./imports/TS2306A_240gf_MSM_9"
 
 // Board is 66 x 36 mm. The ESP32 module sits on the left with its antenna over
 // a copper keepout at the left edge (HW-M-02); the module connector is on the
@@ -386,15 +386,24 @@ export default () => (
       pcbY={-11.8}
       supplierPartNumbers={{ jlcpcb: ["C52923"] }}
     />
-    <TS_1187A_B_A_B
+    {/* 2-pin 3.9 x 3 mm SMD tact switch: EN is only pressed while         */}
+    {/* programming, so it does not need a 6 x 6 mm user-facing button. It */}
+    {/* sits just below U4 next to J4, because the Q2/Q3 auto-program pair */}
+    {/* that drives EN and IO0 flanks the CH340C.                          */}
+    <TS2306A
       name="SW1"
       schSectionName="MCU"
       schX={-24}
       schY={-22}
-      pcbX={-29}
-      pcbY={-15.2}
+      pcbX={-1}
+      pcbY={-7}
     />
-    {/* IO0 pull-up + BOOT / user button (HW-M-07, SW-U-01) */}
+    {/* IO0 pull-up + BOOT / pairing button (HW-M-07, SW-U-01)             */}
+    {/* The button itself is off-board: J4 brings IO0 + GND out to a 2-pin */}
+    {/* header so it can be panel-mounted in the enclosure, and a jumper   */}
+    {/* across J4 holds IO0 low to force the ROM bootloader. Pin order is  */}
+    {/* GND, IO0 — GND faces SW1 and IO0 faces Q2, so neither net has to   */}
+    {/* route past the other's pad.                                        */}
     <resistor
       name="R9"
       resistance="10k"
@@ -407,13 +416,19 @@ export default () => (
       pcbY={-11.8}
       supplierPartNumbers={{ jlcpcb: ["C25744"] }}
     />
-    <TS_1187A_B_A_B
-      name="SW2"
+    <pinheader
+      name="J4"
+      pinCount={2}
+      pitch="2.54mm"
+      gender="male"
+      footprint="pinrow2_p2.54mm"
+      showSilkscreenPinLabels
+      pinLabels={["GND", "IO0"]}
       schSectionName="MCU"
       schX={-4}
       schY={-22}
-      pcbX={-20}
-      pcbY={-15.2}
+      pcbX={5}
+      pcbY={-7}
     />
     {/* User status LED — pairing / streaming / low battery (HW-M-06) */}
     <led
@@ -774,18 +789,13 @@ export default () => (
     <trace from="U1.EN" to="net.ESP_EN" />
     <trace from="C9.pin1" to="net.ESP_EN" />
     <trace from="C9.pin2" to="net.GND" />
-    {/* TS-1187A: A/B are the left contact pair, C/D the right pair */}
-    <trace from="SW1.A" to="net.ESP_EN" />
-    <trace from="SW1.B" to="net.ESP_EN" />
-    <trace from="SW1.C" to="net.GND" />
-    <trace from="SW1.D" to="net.GND" />
+    <trace from="SW1.pin1" to="net.ESP_EN" />
+    <trace from="SW1.pin2" to="net.GND" />
     <trace from="R9.pin1" to="net.V3_3" />
     <trace from="R9.pin2" to="net.ESP_IO0" />
     <trace from="U1.IO0" to="net.ESP_IO0" />
-    <trace from="SW2.A" to="net.ESP_IO0" />
-    <trace from="SW2.B" to="net.ESP_IO0" />
-    <trace from="SW2.C" to="net.GND" />
-    <trace from="SW2.D" to="net.GND" />
+    <trace from="J4.IO0" to="net.ESP_IO0" />
+    <trace from="J4.GND" to="net.GND" />
 
     {/* ---- User LED ---- */}
     <trace from="U1.IO19" to="R10.pin1" />

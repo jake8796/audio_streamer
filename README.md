@@ -32,6 +32,53 @@ only unrouted pads are deliberate: spare ESP32 GPIOs, CH340C modem pins the
 design does not use, USB-C SBU1/SBU2, and the jack tip-switch and
 sleeve contacts.
 
+## Analog simulation — aux input headroom (HW-C-30)
+
+```bash
+./simulations/check-aux35-headroom.py    # ngspice via tsci simulate analog
+```
+
+Proves the 3.5 mm aux module accepts consumer line level with no clipping. Four
+1 kHz transient runs drive **L and R identical and in phase** — the worst case,
+because the summer is inverting, so `out = -(L/R3 + R/R4) * R5` and the two
+channels add. `simulations/aux35-headroom.tsx` is diffed against
+`modules/aux35.circuit.tsx` on every run (same refdes, values and net partition),
+so the test bench cannot drift from the real module.
+
+| in/channel | Vout swing | Vout | ideal | gain err | sine resid | margin to sat | |
+|---|---|---|---|---|---|---|---|
+| 0.9 Vpp *(typ)* | 1.2408 – 2.0589 V | 0.8182 Vpp | 0.8182 | 0.00 % | 0.002 % | 1216 mV | clean |
+| 2.0 Vpp *(hot)* | 0.7408 – 2.5589 V | 1.8182 Vpp | 1.8182 | 0.00 % | 0.001 % | 716 mV | clean |
+| 3.5 Vpp | 0.0590 – 3.2407 V | 3.1818 Vpp | 3.1818 | 0.00 % | 0.001 % | 34 mV | clean |
+| 5.0 Vpp | 0.0304 – 3.2696 V | 3.2392 Vpp | 4.5454 | 28.7 % | 24.0 % | 5 mV | **clipped** |
+
+Clipping is detected two ways: distance from the MCP6001's saturation limits
+(V_SS+25 mV / V_DD−25 mV), and the residual of a least-squares pure-sine fit to
+the output — flattened peaks cannot be represented by one sinusoid, so the
+residual jumps four orders of magnitude the moment limiting starts. The 5 Vpp row
+is a deliberate positive control: it *must* clip, which is what makes the other
+rows passing a real result rather than a test that always says yes.
+
+Two things worth knowing:
+
+- **Headroom limit is ~3.58 Vpp/channel**, i.e. 1.8× (5.0 dB) over the 2 Vpp
+  HW-C-30 requirement. The 3.5 and 5.0 Vpp runs bracket it, matching the
+  analytic limit of `(1.65 − 0.025) × 2 / (R5/R3) / 2`.
+- **At typical line level the output is 0.82 Vpp**, just under the ~1 Vpp low end
+  of the HW-C-21/31 target. Raising R5 from 10 kΩ to 12 kΩ would give 0.98 Vpp
+  typical and still leave 1.5× headroom at 2 Vpp — worth considering, since the
+  ADC's usable range is what sets the streamer's noise floor. Left alone for now
+  because HW-C-30 (the requirement about the *input* range) is what was asked
+  for, and it passes with margin.
+
+Simulation notes, for anyone extending this: tscircuit runs every transient with
+`UIC` and forces `.ic V(node)=0` on each capacitor node, so the bench starts
+fully discharged and the 50 ms bias network needs ~350 ms to settle — recording
+therefore starts at 400 ms. `simulations/mcp6001-model.ts` is a hand-written
+macromodel because tscircuit's built-in `GENERIC_OPAMP` clamps its output with a
+plain diode to each supply and so only limits ~0.7 V *outside* the rails, which
+would report a 4 V swing on a 3.3 V rail as clean.
+
 ## Main module
 
 ```
@@ -65,6 +112,15 @@ USB-C ─┬─► TP4056 charger ──────► LiPo (VBAT)
   both lines sit at the same level neither transistor conducts, so opening the
   serial port does not reset the ESP32; asserting one at a time drives EN or
   IO0 as esptool expects.
+- **EN / IO0 controls** (HW-M-07): SW1 is a 2-pin 3.9 x 3 mm SMD tact switch on
+  EN — it is only ever pressed while programming, so it does not need a
+  6 x 6 mm button. IO0 goes to **J4**, a 2-pin 2.54 mm header (GND on pin 1,
+  IO0 on pin 2) instead of an on-board button: the pairing button of SW-U-01 is
+  panel-mounted in the enclosure and wired to J4, and during bring-up a jumper
+  across J4 holds IO0 low to force the ROM bootloader. Both sit directly below
+  U4 so they are next to the Q2/Q3 pair that drives the same two nets; J4's pin
+  order puts GND toward SW1 and IO0 toward Q2 so neither net has to route past
+  the other's pad.
 
 ## Module ID — single analog pin
 
